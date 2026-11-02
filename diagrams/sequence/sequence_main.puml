@@ -20,13 +20,13 @@ note right of SRC
 end note
 
 == Постановка в буфер (Д1О31 / Д1ОО1) ==
-DP -> BUF: put(Заявка)
+DP -> BUF: put(NewRequest)
+activate BUF
 note right of BUF
   Д1О31 — запись «по кольцу»: поиск свободной
   ячейки начинается с позиции, следующей
   за последней занятой (от маркера).
 end note
-activate BUF
 
 alt Буфер свободен (HappyFlow)
   BUF --> DP: ok(ячейка занята)
@@ -36,11 +36,13 @@ else Буфер переполнен (Д1ОО1)
     на которую указывает маркер,
     новая занимает её место.
   end note
-  BUF -> BUF: remove(Заявка под маркером)
-  BUF -> STAT: recordRejected(заявка)
-  BUF -> SRC: уведомление об отказе клиенту
-  BUF -> BUF: заявка занимает освободившуюся ячейку
+  BUF -> BUF: remove(OldRequest)
+  BUF -> BUF: replace(OldRequest, NewRequest)
+  BUF -> BUF: advanceMarker()
   BUF --> DP: replaced(старая удалена)
+  
+  DP -> STAT: recordRejected(OldRequest)
+  DP -> SRC: уведомление об отказе клиенту
 end
 deactivate BUF
 
@@ -82,16 +84,16 @@ else В буфере есть заявки
   == Постановка на прибор (Д2П1) ==
   DV -> BUF: extractNextFromBatch(activeBatchSourceId)
   activate BUF
-  BUF --> DV: Заявка
+  BUF --> DV: Request
   deactivate BUF
 
   loop Пока пакет активного источника не исчерпан
-    DV -> DEV: assign(Заявка)
+    DV -> DEV: assign(Request)
     activate DEV
     DEV -> DEV: обработать обращение\n(связаться с клиентом, сформировать задание)
     DEV --> DV: заявка обработана
     deactivate DEV
-    DV -> STAT: recordCompleted(Заявка)
+    DV -> STAT: recordCompleted(Request)
     DV -> BUF: extractNextFromBatch(activeBatchSourceId)
     activate BUF
     BUF --> DV: следующая Заявка / пусто
@@ -99,16 +101,6 @@ else В буфере есть заявки
   end
 
   DV -> DV: сбросить активный пакет, если он исчерпан
-
 end
-
-== HappyFlow (буфер свободен, прибор свободен) ==
-SRC -> DP: заявка
-DP -> BUF: put(Заявка) — Д1О31
-BUF --> DP: ok
-DP -> DV: уведомить о новой заявке
-DV -> DEV: assign(Заявка) — Д2П1
-DEV --> DV: завершено
-DV -> BUF: remove(Заявка)
 
 @enduml

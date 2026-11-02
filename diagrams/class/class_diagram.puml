@@ -22,11 +22,8 @@ class RequestSource {
   - sampleInterarrivalTime(): double
 }
 note right of RequestSource
-  ИБ — число потенциальных клиентов
-  не ограничено.
-  И31 — пуассоновский поток: межприходные
-  интервалы имеют экспоненциальное
-  распределение.
+  ИБ — число потенциальных клиентов не ограничено.
+  И31 — пуассоновский поток.
 end note
 
 class Request {
@@ -63,13 +60,8 @@ class RingBuffer {
   - advanceMarker(): void
 }
 note right of RingBuffer
-  Д1О31 — кольцевой буфер: поиск свободного
-  места начинается с текущей позиции маркера.
-  Д1ОО1 — при заполнении буфера заявка
-  в позиции маркера вытесняется, а её место
-  занимает новая заявка.
-  Д2Б5 — выборка заявки из пакета
-  приоритетного источника.
+  Д1О31, Д1ОО1 — кольцевой буфер.
+  Д2Б5 — выборка заявки из пакета.
 end note
 
 class AdmissionDispatcher {
@@ -80,10 +72,9 @@ class AdmissionDispatcher {
   - putRequest(request: Request): void
 }
 note left of AdmissionDispatcher
-  Диспетчер постановки.
-  Принимает заявку и передаёт её
-  в кольцевой буфер.
-  Имеет ссылки на буфер и статистику.
+  Диспетчер постановки. Принимает заявку и передаёт
+  её в кольцевой буфер. Имеет ссылки на буфер и
+  статистику. Выполняет уведомление клиента при отказе.
 end note
 
 class SelectionDispatcher {
@@ -100,13 +91,8 @@ class SelectionDispatcher {
   - assignOneRequest(device: ServiceDevice, time: double): void
 }
 note right of SelectionDispatcher
-  Д2Б5 — двухфазное правило:
-  1) сформировать пакет — min(sourceId) среди
-     источников, чьи заявки сейчас в буфере;
-  2) удерживать пакет, пока он не исчерпан,
-     лишь затем перейти к следующему источнику.
-  Д2П1 — свободный прибор выбирается
-  последовательным перебором с прибора №1.
+  Д2Б5 — двухфазное правило пакетного приоритета.
+  Д2П1 — свободный прибор выбирается по порядку.
 end note
 
 class DeviceRegistry {
@@ -117,9 +103,7 @@ class DeviceRegistry {
   + getDevices(): ServiceDevice[]
 }
 note right of DeviceRegistry
-  Д2П1 — при поиске свободного прибора
-  перебор всегда начинается с прибора №1,
-  затем №2, №3 и далее.
+  Д2П1 — поиск свободного прибора.
 end note
 
 class ServiceDevice {
@@ -136,11 +120,7 @@ class ServiceDevice {
   - sampleServiceTime(): double
 }
 note right of ServiceDevice
-  П32 — равномерное распределение
-  времени обслуживания на интервале
-  [serviceMin, serviceMax].
-  Прибор обслуживает одну заявку
-  одновременно.
+  П32 — равномерное распределение времени.
 end note
 
 class SimulationController {

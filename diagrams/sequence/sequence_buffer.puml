@@ -6,8 +6,6 @@ skinparam responseMessageBelowArrow true
 
 participant "Диспетчер постановки" as DP
 queue       "Буфер (кольцевой)"    as BUF
-participant "Новая заявка"         as NEW
-participant "Заявка под маркером"  as OLD
 participant "Статистика"           as STAT
 actor       "Источник"             as SRC
 
@@ -19,22 +17,23 @@ note over BUF
   занимает новая заявка.
 end note
 
-DP -> BUF: put(NEW)
+DP -> BUF: put(NewRequest)
 activate BUF
 BUF -> BUF: isFull()
 
 alt Буфер не заполнен (Д1О31)
   BUF -> BUF: найти свободный слот от маркера
-  BUF -> BUF: сохранить NEW
-  BUF --> DP: заявка поставлена
+  BUF -> BUF: сохранить NewRequest
+  BUF --> DP: заявка поставлена (ok)
 else Буфер заполнен (Д1ОО1)
   BUF -> BUF: определить позицию маркера
-  BUF -> OLD: получить заявку под маркером
-  BUF -> STAT: recordRejected(OLD)
-  BUF -> SRC: уведомление об отказе клиенту
-  BUF -> BUF: заменить OLD на NEW
+  BUF -> BUF: получить OldRequest под маркером
+  BUF -> BUF: заменить OldRequest на NewRequest
   BUF -> BUF: advanceMarker()
-  BUF --> DP: заявка поставлена, OLD вытеснена
+  BUF --> DP: заявка поставлена, OldRequest вытеснена
+  
+  DP -> STAT: recordRejected(OldRequest)
+  DP -> SRC: уведомление об отказе клиенту
 end
 deactivate BUF
 

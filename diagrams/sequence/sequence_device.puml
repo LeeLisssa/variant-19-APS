@@ -8,7 +8,6 @@ participant "Диспетчер выбора"  as DV
 participant "Реестр приборов"   as REG
 queue       "Буфер (кольцевой)" as BUF
 participant "Прибор (П32)"      as DEV
-participant "Заявка"            as REQ
 participant "Статистика"        as STAT
 
 note over DV
@@ -46,8 +45,8 @@ else В буфере есть заявки
 
   alt Свободный прибор найден
     DV -> BUF: extractNextFromBatch(activeBatchSourceId)
-    BUF --> DV: REQ
-    DV -> DEV: startService(REQ, currentTime)
+    BUF --> DV: Request
+    DV -> DEV: startService(Request, currentTime)
     DEV -> DEV: установить состояние BUSY
     DEV -> DEV: sampleServiceTime() — П32
     DEV --> DV: время завершения обслуживания
@@ -55,7 +54,6 @@ else В буфере есть заявки
   else Свободных приборов нет
     DV -> DV: оставить заявки в буфере
   end
-
 end
 
 == Завершение обслуживания ==
