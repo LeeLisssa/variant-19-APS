@@ -1,0 +1,413 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #1f2933;
+  background: #eef1f5;
+}
+
+[hidden] {
+  display: none;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 14px 24px;
+  background: #243b53;
+  color: #fff;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+header span {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  color: #bcccdc;
+}
+
+.page {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 24px 40px;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* параметры слева */
+
+aside {
+  flex: 0 0 250px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #d9e2ec;
+  border-radius: 6px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #52606d;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 15px;
+  color: #1f2933;
+  background: #fff;
+  border: 1px solid #bcccdc;
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #9db8e0;
+  border-color: #1f4e9c;
+}
+
+.pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.pair label {
+  flex: 1;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #1f2933;
+}
+
+.check input {
+  width: auto;
+  margin: 0;
+}
+
+.hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #627d98;
+}
+
+aside .hint {
+  margin-top: -6px;
+}
+
+#load {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #d9e2ec;
+  font-weight: 600;
+}
+
+/* вкладки и кнопки */
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #d9e2ec;
+}
+
+nav button {
+  margin-bottom: -2px;
+  padding: 8px 16px;
+  font: inherit;
+  color: #52606d;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+nav button:hover {
+  color: #1f2933;
+}
+
+nav button.active {
+  color: #1f4e9c;
+  font-weight: 600;
+  border-bottom-color: #1f4e9c;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.toolbar label {
+  width: 150px;
+  margin: 0;
+}
+
+.toolbar label.wide {
+  width: 240px;
+}
+
+.toolbar button {
+  padding: 7px 14px;
+  font: inherit;
+  color: #1f2933;
+  background: #fff;
+  border: 1px solid #9fb3c8;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  background: #f0f4f8;
+}
+
+.toolbar button.main {
+  color: #fff;
+  background: #1f4e9c;
+  border-color: #1f4e9c;
+}
+
+.toolbar button.main:hover {
+  background: #173f80;
+}
+
+.toolbar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#error {
+  margin: 0 0 12px;
+  font-weight: 600;
+  color: #b3261e;
+}
+
+#error:empty {
+  display: none;
+}
+
+/* пошаговый режим */
+
+.status {
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #d9e2ec;
+  border-left: 4px solid #1f4e9c;
+  border-radius: 6px;
+}
+
+#status {
+  font-size: 16px;
+}
+
+#summary {
+  margin-top: 2px;
+  color: #52606d;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.box {
+  min-width: 0;
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #d9e2ec;
+  border-radius: 6px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+table + h3,
+p + h3 {
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 5px 8px;
+  text-align: left;
+  border-bottom: 1px solid #e4e9f0;
+}
+
+th {
+  font-weight: 600;
+  color: #52606d;
+  white-space: nowrap;
+  border-bottom: 2px solid #d9e2ec;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tr.next td {
+  font-weight: 600;
+  background: #e3edfb;
+}
+
+tr.batch td {
+  background: #fff4cc;
+}
+
+tr.now td {
+  background: #f1f6fd;
+}
+
+tr.reject td {
+  color: #b3261e;
+}
+
+tr.total td {
+  font-weight: 600;
+}
+
+tr.good td {
+  background: #e2f4e1;
+}
+
+/* места буфера */
+
+#cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 6px;      /* между рядами остается место для подписи указателя */
+  margin-bottom: 28px;
+}
+
+.cell {
+  position: relative;
+  width: 80px;
+  height: 58px;
+  padding: 4px 7px;
+  background: #fff;
+  border: 1px solid #9fb3c8;
+  border-radius: 4px;
+}
+
+.cell small {
+  display: block;
+  font-size: 11px;
+  color: #627d98;
+}
+
+.cell b {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 18px;
+}
+
+.cell.free {
+  background: #f7f9fb;
+  border: 1px dashed #bcccdc;
+}
+
+.cell.batch {
+  background: #fff4cc;
+  border-color: #d9a400;
+}
+
+.cell.marker {
+  padding: 3px 6px;
+  border: 2px solid #1f4e9c;
+}
+
+.cell.marker::after {
+  content: "▲ указатель";
+  position: absolute;
+  top: 100%;
+  left: -6px;
+  right: -6px;
+  margin-top: 3px;
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  color: #1f4e9c;
+}
+
+.cell.zone-start {
+  margin-left: 12px;
+}
+
+#pointers {
+  margin: 10px 0 0;
+}
+
+.scroll {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+/* результаты */
+
+.ok {
+  font-weight: 600;
+  color: #1b6e2d;
+}
+
+.warn {
+  font-weight: 600;
+  color: #a65a00;
+}
+
+@media (max-width: 950px) {
+  .page {
+    flex-direction: column;
+  }
+
+  aside {
+    flex: none;
+    width: 100%;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

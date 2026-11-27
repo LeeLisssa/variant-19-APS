@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Модель СМО, вариант 19</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Модель СМО</h1>
+  <span>Вариант 19: ИБ ИЗ1 ПЗ2 Д1ОЗ1 Д1ОО1 Д2П1 Д2Б5 ОР1 ОД1</span>
+</header>
+
+<div class="page">
+
+  <aside>
+    <h2>Параметры системы</h2>
+    <label>Источников
+      <input id="sources" type="number" min="1" value="3">
+    </label>
+    <label>Интенсивность источников (λ)
+      <input id="rates" type="text" value="0.12">
+    </label>
+    <p class="hint">Одно число на всех или по одному на источник через ";"</p>
+    <label>Приборов
+      <input id="devices" type="number" min="1" value="2">
+    </label>
+    <div class="pair">
+      <label>Обслуживание, от
+        <input id="service_min" type="number" min="0" step="any" value="4">
+      </label>
+      <label>до
+        <input id="service_max" type="number" min="0" step="any" value="9">
+      </label>
+    </div>
+    <label>Мест в буфере
+      <input id="buffer_size" type="number" min="1" value="4">
+    </label>
+    <label class="check">
+      <input id="zoned" type="checkbox"> зонный буфер
+    </label>
+    <label>Seed
+      <input id="seed" type="number" placeholder="случайный">
+    </label>
+    <p class="hint">С одним и тем же seed прогон повторяется в точности.</p>
+    <p id="load"></p>
+  </aside>
+
+  <main>
+    <nav>
+      <button data-tab="step" class="active">Пошаговый режим</button>
+      <button data-tab="auto">Автоматический режим</button>
+      <button data-tab="sweep">Серия экспериментов</button>
+    </nav>
+
+    <p id="error"></p>
+
+    <section id="step">
+      <div class="toolbar">
+        <label>Число заявок
+          <input id="requests" type="number" min="1" value="30">
+        </label>
+        <button id="start" class="main">Старт</button>
+        <button id="back" disabled>Назад</button>
+        <button id="next" disabled>Шаг</button>
+        <button id="next10" disabled>+10 шагов</button>
+        <button id="end" disabled>До конца</button>
+      </div>
+
+      <p id="step-hint" class="hint">
+        Нажмите "Старт". Один шаг переводит модель к ближайшему событию:
+        приходу заявки или освобождению прибора.
+      </p>
+
+      <div id="step-view" hidden>
+        <div class="status">
+          <div id="status"></div>
+          <div id="summary"></div>
+        </div>
+
+        <div class="columns">
+          <div class="box">
+            <h3>Календарь событий</h3>
+            <table id="calendar"></table>
+            <h3>Источники</h3>
+            <table id="sources-table"></table>
+          </div>
+          <div class="box">
+            <h3 id="buffer-title">Буфер</h3>
+            <div id="cells"></div>
+            <table id="buffer"></table>
+            <p id="pointers"></p>
+            <h3>Приборы</h3>
+            <table id="devices-table"></table>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Журнал событий</h3>
+          <div class="scroll">
+            <table id="log"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="auto" hidden>
+      <div class="toolbar">
+        <label>Пробный прогон, заявок
+          <input id="n0" type="number" min="1" value="100">
+        </label>
+        <label>Коэффициент t
+          <input id="t" type="number" step="any" value="1.643">
+        </label>
+        <label>Точность (δ)
+          <input id="delta" type="number" step="any" value="0.1">
+        </label>
+        <label>Предел числа заявок
+          <input id="n_max" type="number" min="1" value="200000">
+        </label>
+        <button id="run-auto" class="main">Запустить</button>
+      </div>
+      <p class="hint">
+        Число заявок подбирается по формуле N = t<sup>2</sup> (1 - p) / (p δ<sup>2</sup>),
+        где p - вероятность отказа. Прогоны повторяются, пока p в двух соседних прогонах
+        не совпадет с заданной точностью.
+      </p>
+      <div id="auto-result"></div>
+    </section>
+
+    <section id="sweep" hidden>
+      <div class="toolbar">
+        <label class="wide">Меняется
+          <select id="sweep-name">
+            <option value="devices">число приборов</option>
+            <option value="buffer_size">мест в буфере</option>
+            <option value="sources">число источников</option>
+            <option value="rate">интенсивность источников</option>
+            <option value="service_max">время обслуживания, до</option>
+          </select>
+        </label>
+        <label>от
+          <input id="sweep-from" type="number" step="any" value="1">
+        </label>
+        <label>до
+          <input id="sweep-to" type="number" step="any" value="6">
+        </label>
+        <label>шаг
+          <input id="sweep-step" type="number" step="any" value="1">
+        </label>
+        <button id="run-sweep" class="main">Запустить</button>
+      </div>
+      <p class="hint">
+        Остальные параметры берутся слева. Для каждого значения выполняется автоматический режим,
+        настройки точности те же, что на вкладке "Автоматический режим".
+        Зеленым отмечены варианты, где отказов не больше 10%, а приборы загружены не меньше чем на 90%.
+      </p>
+      <div id="sweep-result"></div>
+    </section>
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
